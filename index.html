@@ -317,7 +317,7 @@
       border: 1px dashed var(--border);
     }
 
-    /* 邊緣反彈聖誕角色 */
+    /* 邊緣反彈聖誕角色（最上層，且不擋點擊） */
     #dvdPadoru {
       position: fixed;
       top: 0;
@@ -325,10 +325,10 @@
       width: 96px;
       height: auto;
       pointer-events: none;
-      z-index: 1;
-      opacity: 0.9;
+      z-index: 9999;
+      opacity: 0.95;
       will-change: transform;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
       transition: opacity 0.25s ease;
     }
 
@@ -686,7 +686,6 @@
       render();
     });
 
-    // 聖誕模式開關（記憶於 localStorage）
     function syncXmasButton() {
       const isOff = document.body.classList.contains("no-xmas");
       els.xmasToggle.textContent = isOff ? "聖誕模式：關" : "聖誕模式：開";
@@ -704,7 +703,6 @@
       syncXmasButton();
     });
 
-    // 碰到邊緣反彈 + 左右轉向的 Padoru 動畫
     (() => {
       const el = document.getElementById("dvdPadoru");
       if (!el) return;
@@ -717,7 +715,7 @@
       let y = 120;
       let vx = 1.6;
       let vy = 1.3;
-      let facing = 1; // 1 = 原始方向，-1 = 水平鏡像翻轉
+      let facing = 1;
 
       function step() {
         const w = el.offsetWidth || 96;
